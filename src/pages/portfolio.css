@@ -110,8 +110,7 @@
 .portfolio-text-link:hover { text-decoration: underline; }
 .portfolio-projects { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
 .portfolio-project {
-  display: flex;
-  flex-direction: column;
+  display: grid;
   grid-column: span 2;
   padding: clamp(18px, 2.6vw, 33px);
   border: 1px solid var(--rule);
@@ -119,13 +118,26 @@
   transition: border-color .2s, background .2s;
 }
 .portfolio-project:nth-child(2), .portfolio-project:nth-child(3) { grid-column: span 3; }
-.portfolio-project:first-child {
+.portfolio-project-featured {
   grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: clamp(22px, 4vw, 58px);
+  align-items: center;
   background: var(--surface);
   border-left: 4px solid var(--accent);
+  scroll-margin-top: 20px;
 }
-.portfolio-project:first-child h3 { font-size: clamp(2rem, 4vw, 3.1rem); }
-.portfolio-project:first-child p { max-width: 69ch; }
+.portfolio-project-content { display: flex; flex-direction: column; min-width: 0; }
+.portfolio-workflow { padding: clamp(16px, 3vw, 27px); border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); }
+.portfolio-workflow h4 { font-size: .94rem; font-weight: 700; }
+.portfolio-workflow ol { display: grid; gap: 11px; margin-top: 13px; padding-left: 24px; list-style: decimal; }
+.portfolio-workflow li { padding-left: 3px; }
+.portfolio-workflow li::marker { color: var(--accent); font-weight: 700; }
+.portfolio-workflow strong, .portfolio-workflow span { display: block; font-size: .86rem; }
+.portfolio-workflow span { color: var(--muted); }
+
+.portfolio-project-featured h3 { font-size: clamp(2rem, 4vw, 3.1rem); }
+.portfolio-project-featured p { max-width: 69ch; }
 .portfolio-project:hover, .portfolio-project:focus-within { border-color: #769887; background: #edf4ee; }
 .portfolio-project-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 3px 12px; margin-bottom: 17px; color: var(--accent); font-size: .72rem; font-weight: 700; }
 .portfolio-project h3, .portfolio-entry h3 { font-size: clamp(1.55rem, 2.8vw, 2.35rem); }
@@ -178,6 +190,7 @@
   .portfolio-facts div { padding-block: 12px; }
   .portfolio-facts div:nth-child(3) { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--rule); padding-left: 0; }
   .portfolio-section { padding-block: 47px; }
+  .portfolio-project-featured { grid-template-columns: 1fr; }
   .portfolio-projects, .portfolio-split, .portfolio-background { grid-template-columns: 1fr; gap: 18px; }
   .portfolio-section-heading { align-items: start; flex-direction: column; gap: 9px; margin-bottom: 20px; }
   .portfolio-footer-main { align-items: start; flex-direction: column; }
@@ -189,7 +202,7 @@
 
 @media print {
   @page { margin: 12mm; }
-  .portfolio, .portfolio-masthead, .portfolio-dark, .portfolio-band, .portfolio-project, .portfolio-project:first-child { background: white !important; color: #171717; }
+  .portfolio, .portfolio-masthead, .portfolio-dark, .portfolio-band, .portfolio-project, .portfolio-project-featured { background: white !important; color: #171717; }
   .portfolio-wrap { width: 100%; }
   .portfolio-header, .portfolio-actions, .portfolio-portrait, .portfolio-skip, .portfolio-footer-bottom { display: none; }
   .portfolio-hero, .portfolio-section, .portfolio-footer { display: block; padding: 12px 0; }
@@ -198,7 +211,8 @@
   .portfolio h3, .portfolio-project h3, .portfolio-entry h3 { font-size: 14pt; }
   .portfolio h1 em, .portfolio-summary, .portfolio-kicker, .portfolio-facts dt { color: #333; }
   .portfolio-facts div { padding-block: 6px; }
-  .portfolio-projects { display: block; }
-  .portfolio-project, .portfolio-project:first-child, .portfolio-entry, .portfolio-skills div { break-inside: avoid; padding: 7px 0; border: 0; border-top: 1px solid #ccc; }
+  .portfolio-projects, .portfolio-project-featured { display: block; }
+  .portfolio-workflow { padding: 7px 0; border: 0; background: white; }
+  .portfolio-project, .portfolio-project-featured, .portfolio-entry, .portfolio-skills div { break-inside: avoid; padding: 7px 0; border: 0; border-top: 1px solid #ccc; }
   .portfolio-project-meta, .portfolio-project p, .portfolio-tags, .portfolio-section-heading { margin-block: 4px; }
 }

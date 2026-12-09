@@ -10,6 +10,12 @@ export const projects = [
     description: "An AI-powered video search engine for finding UI frames with text queries. It extracts frames from video, encodes them with SigLIP 2, and uses PostgreSQL with pgvector to retrieve semantically relevant matches.",
     tools: ["SigLIP 2", "PostgreSQL", "pgvector"],
     repository: "Video_CTRL-F_Engine",
+    slug: "video-ctrl-finder",
+    workflow: [
+      { title: "Extract frames", detail: "Sample UI frames from video." },
+      { title: "Encode frames", detail: "Create embeddings with SigLIP 2." },
+      { title: "Find matches", detail: "Rank relevant frames with pgvector." },
+    ],
   },
   {
     title: "Government Scheme Finder",

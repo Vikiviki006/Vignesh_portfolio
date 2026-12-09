@@ -3,7 +3,7 @@ import { experience, github, leetcode, linkedin, projects, publications, skills 
 import "./portfolio.css";
 
 const navigation = [
-  ["Work", "#projects"],
+  ["Projects", "#projects"],
   ["Experience", "#experience"],
   ["Research", "#research"],
   ["Contact", "#contact"],
@@ -32,7 +32,7 @@ const Index = () => (
             <p className="portfolio-lead">I build AI applications from model to interface.</p>
             <p className="portfolio-summary">My work spans retrieval-augmented assistants, predictive models, and full-stack applications built with React and FastAPI.</p>
             <div className="portfolio-actions">
-              <a className="portfolio-primary" href="#projects">Explore my work <ArrowDown size={17} aria-hidden="true" /></a>
+              <a className="portfolio-primary" href="#projects">Explore projects <ArrowDown size={17} aria-hidden="true" /></a>
               <a className="portfolio-secondary" href={github}><Github size={18} aria-hidden="true" /> GitHub <ArrowUpRight size={15} aria-hidden="true" /></a>
             </div>
           </div>
@@ -49,21 +49,37 @@ const Index = () => (
         </dl>
       </div>
 
-      <section className="portfolio-section portfolio-wrap" id="projects" aria-labelledby="work-heading">
+      <section className="portfolio-section portfolio-wrap" id="projects" aria-labelledby="projects-heading">
         <div className="portfolio-section-heading">
-          <h2 id="work-heading">Selected work</h2>
+          <h2 id="projects-heading">Projects</h2>
           <a className="portfolio-text-link" href={github}>All repositories <ArrowUpRight size={17} aria-hidden="true" /></a>
         </div>
         <div className="portfolio-projects">
           {projects.map((project) => (
-            <article className="portfolio-project" key={project.repository}>
-              <div className="portfolio-project-meta"><span>{project.category}</span><span>{project.date}</span></div>
-              <h3>{project.title}</h3>
-              <p>{project.description}</p>
-              <ul className="portfolio-tags" aria-label="Technologies">
-                {project.tools.map((tool) => <li key={tool}>{tool}</li>)}
-              </ul>
-              <a className="portfolio-text-link" href={`${github}/${project.repository}`} aria-label={`View ${project.title} source code`}>View source <ArrowUpRight size={15} aria-hidden="true" /></a>
+            <article
+              className={project.workflow ? "portfolio-project portfolio-project-featured" : "portfolio-project"}
+              id={project.slug}
+              key={project.repository}
+            >
+              <div className="portfolio-project-content">
+                <div className="portfolio-project-meta"><span>{project.category}</span><span>{project.date}</span></div>
+                <h3>{project.title}</h3>
+                <p>{project.description}</p>
+                <ul className="portfolio-tags" aria-label="Technologies">
+                  {project.tools.map((tool) => <li key={tool}>{tool}</li>)}
+                </ul>
+                <a className="portfolio-text-link" href={`${github}/${project.repository}`} aria-label={`View ${project.title} source code`}>View source <ArrowUpRight size={15} aria-hidden="true" /></a>
+              </div>
+              {project.workflow && (
+                <div className="portfolio-workflow">
+                  <h4>How video search works</h4>
+                  <ol>
+                    {project.workflow.map((step) => (
+                      <li key={step.title}><strong>{step.title}</strong><span>{step.detail}</span></li>
+                    ))}
+                  </ol>
+                </div>
+              )}
             </article>
           ))}
         </div>
