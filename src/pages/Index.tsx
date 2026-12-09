@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowDownToLine, ArrowRight, ArrowUpRight, Github, Linkedin } from "lucide-react";
+import { ArrowDown, ArrowDownToLine, ArrowRight, ArrowUpRight, ChevronDown, Github, Linkedin, Search } from "lucide-react";
 import { experience, github, leetcode, linkedin, projects, publications, skills } from "./portfolio-data";
 import "./portfolio.css";
 
@@ -33,7 +33,7 @@ const Index = () => (
             <p className="portfolio-summary">My work spans retrieval-augmented assistants, predictive models, and full-stack applications built with React and FastAPI.</p>
             <div className="portfolio-actions">
               <a className="portfolio-primary" href="#projects">Explore projects <ArrowDown size={17} aria-hidden="true" /></a>
-              <a className="portfolio-secondary" href={github}><Github size={18} aria-hidden="true" /> GitHub <ArrowUpRight size={15} aria-hidden="true" /></a>
+              <a className="portfolio-secondary" href="#video-ctrl-finder">Video search case study <ArrowUpRight size={15} aria-hidden="true" /></a>
             </div>
           </div>
           <figure className="portfolio-portrait">
@@ -51,7 +51,7 @@ const Index = () => (
 
       <section className="portfolio-section portfolio-wrap" id="projects" aria-labelledby="projects-heading">
         <div className="portfolio-section-heading">
-          <h2 id="projects-heading">Projects</h2>
+          <div><h2 id="projects-heading">Projects</h2><p className="portfolio-section-intro">Explore the problems, technical decisions, and source code behind my work.</p></div>
           <a className="portfolio-text-link" href={github}>All repositories <ArrowUpRight size={17} aria-hidden="true" /></a>
         </div>
         <div className="portfolio-projects">
@@ -65,6 +65,7 @@ const Index = () => (
                 <div className="portfolio-project-meta"><span>{project.category}</span><span>{project.date}</span></div>
                 <h3>{project.title}</h3>
                 <p>{project.description}</p>
+                {project.workflow && <p className="portfolio-project-problem"><strong>The problem</strong> Finding one interface state in a long recording means scrubbing through the timeline. A text query gives users a direct way to find relevant frames.</p>}
                 <ul className="portfolio-tags" aria-label="Technologies">
                   {project.tools.map((tool) => <li key={tool}>{tool}</li>)}
                 </ul>
@@ -72,10 +73,15 @@ const Index = () => (
               </div>
               {project.workflow && (
                 <div className="portfolio-workflow">
-                  <h4>How video search works</h4>
+                  <h4><Search size={18} aria-hidden="true" /> Video search architecture</h4>
                   <ol>
-                    {project.workflow.map((step) => (
-                      <li key={step.title}><strong>{step.title}</strong><span>{step.detail}</span></li>
+                    {project.workflow.map((step, index) => (
+                      <li key={step.title}>
+                        <details open={index === 0}>
+                          <summary><strong>{step.title}</strong><ChevronDown size={16} aria-hidden="true" /></summary>
+                          <p>{step.detail}</p>
+                        </details>
+                      </li>
                     ))}
                   </ol>
                 </div>
@@ -88,7 +94,7 @@ const Index = () => (
       <div className="portfolio-band">
         <section className="portfolio-section portfolio-wrap portfolio-split" id="experience" aria-labelledby="experience-heading">
           <div><h2 id="experience-heading">Experience</h2></div>
-          <div className="portfolio-entries">
+          <div className="portfolio-entries portfolio-timeline">
             {experience.map((job) => (
               <article className="portfolio-entry" key={job.company}>
                 <p className="portfolio-eyebrow">{job.date}</p>

@@ -7,14 +7,14 @@ export const projects = [
     title: "Video Ctrl Finder",
     category: "Multimodal search",
     date: "In development",
-    description: "An AI-powered video search engine for finding UI frames with text queries. It extracts frames from video, encodes them with SigLIP 2, and uses PostgreSQL with pgvector to retrieve semantically relevant matches.",
+    description: "A multimodal search engine that finds relevant interface frames in video from a plain-language query.",
     tools: ["SigLIP 2", "PostgreSQL", "pgvector"],
     repository: "Video_CTRL-F_Engine",
     slug: "video-ctrl-finder",
     workflow: [
-      { title: "Extract frames", detail: "Sample UI frames from video." },
-      { title: "Encode frames", detail: "Create embeddings with SigLIP 2." },
-      { title: "Find matches", detail: "Rank relevant frames with pgvector." },
+      { title: "Extract frames", detail: "Sample frames from the recording so the search index can represent what appears on screen." },
+      { title: "Encode frames", detail: "Use SigLIP 2 to represent frames and text queries in the same embedding space." },
+      { title: "Find matches", detail: "Store frame embeddings in PostgreSQL and use pgvector to rank the closest matches to a text query." },
     ],
   },
   {
