@@ -7,7 +7,7 @@ const navigation = [
   ["Projects", "#projects"],
   ["Experience", "#experience"],
   ["Research", "#research"],
-  ["Background", "#background"],
+  ["Contact", "#contact"],
 ];
 
 const [featuredProject, ...otherProjects] = projects;
@@ -34,25 +34,26 @@ const Index = () => {
         <div className="portfolio-masthead">
           <section className="portfolio-hero portfolio-wrap" aria-labelledby="portfolio-title">
             <div className="portfolio-intro">
-              <p className="portfolio-kicker"><span /> Vignesh K · AI &amp; Full-Stack Developer</p>
-              <h1 id="portfolio-title">AI systems, <em>built to be used.</em></h1>
-              <p className="portfolio-summary">I build search tools, predictive models, and the web applications that put them to work.</p>
+              <p className="portfolio-kicker"><span /> AI &amp; Full-Stack Developer</p>
+              <h1 id="portfolio-title">Vignesh <em>K</em></h1>
+              <p className="portfolio-lead">I build AI search tools and the web apps that make them useful.</p>
+              <p className="portfolio-summary">My work spans multimodal retrieval, predictive models, and full-stack development with Python, FastAPI, and React.</p>
               <div className="portfolio-actions">
                 <a className="portfolio-primary" href="#projects">Explore projects <ArrowDown size={17} aria-hidden="true" /></a>
-                <a className="portfolio-secondary" href="#contact">Get in touch <ArrowUpRight size={15} aria-hidden="true" /></a>
+                <a className="portfolio-secondary" href={github}><Github size={17} aria-hidden="true" /> GitHub <ArrowUpRight size={15} aria-hidden="true" /></a>
               </div>
             </div>
             <figure className="portfolio-portrait">
               <div className="portfolio-photo">
                 <img src="/Vignesh%20K.png" alt="Vignesh K" width="1298" height="1766" fetchPriority="high" />
               </div>
-              <figcaption><span>Vignesh K</span><a href={linkedin} aria-label="Vignesh K on LinkedIn"><Linkedin size={18} aria-hidden="true" /><ArrowUpRight size={14} aria-hidden="true" /></a></figcaption>
+              <figcaption><a href={linkedin}><Linkedin size={17} aria-hidden="true" /> Connect on LinkedIn <ArrowUpRight size={15} aria-hidden="true" /></a></figcaption>
             </figure>
           </section>
           <div className="portfolio-facts portfolio-wrap">
-            <a href="#experience"><span>Experience</span><strong>Payoda Technology</strong><ArrowUpRight size={17} aria-hidden="true" /></a>
-            <a href="#research"><span>Research</span><strong>3 publications</strong><ArrowUpRight size={17} aria-hidden="true" /></a>
-            <a href="#background"><span>Education</span><strong>8.7 CGPA · 9.0 Honors GPA</strong><ArrowUpRight size={17} aria-hidden="true" /></a>
+            <a href="#experience"><span>Professional experience</span><strong>AI &amp; ML · Payoda Technology</strong><ArrowUpRight size={17} aria-hidden="true" /></a>
+            <a href="#research"><span>Research</span><strong>3 publications · IEEE &amp; IGI Global</strong><ArrowUpRight size={17} aria-hidden="true" /></a>
+            <a href="#background"><span>Computer Science · AI &amp; ML</span><strong>8.7 CGPA · 9.0 Honors GPA</strong><ArrowUpRight size={17} aria-hidden="true" /></a>
           </div>
         </div>
 
@@ -65,7 +66,7 @@ const Index = () => {
             <div className="portfolio-project-content">
               <p className="portfolio-kicker"><Search size={15} aria-hidden="true" /> Multimodal search case study</p>
               <h3>{featuredProject.title}</h3>
-              <p>Find a specific screen in a long recording by describing it in plain language.</p>
+              <p>{featuredProject.description}</p>
               <ul className="portfolio-tags" aria-label="Technologies">
                 {featuredProject.tools.map((tool) => <li key={tool}>{tool}</li>)}
               </ul>
@@ -75,7 +76,8 @@ const Index = () => {
               </div>
             </div>
             <div className="portfolio-workflow">
-              <h4>From recording to search result</h4>
+              <h4>How text finds a video frame</h4>
+                <div className="portfolio-query"><Search size={17} aria-hidden="true" /><div><span>Example query</span><strong>“Show me the login screen”</strong></div></div>
               <ol>
                 {featuredProject.workflow.map((step, index) => (
                   <li key={step.title}>
@@ -90,7 +92,7 @@ const Index = () => {
           </article>
 
           <div className="portfolio-project-bar">
-            <h3>More projects</h3>
+            <h3>Browse projects</h3>
             <div className="portfolio-filters" role="group" aria-label="Filter projects by category">
               {categories.map((item) => (
                 <button type="button" key={item} aria-pressed={category === item} onClick={() => setCategory(item)}>{item}</button>
